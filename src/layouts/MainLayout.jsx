@@ -4,7 +4,7 @@ function MainLayout({ children }) {
 
   return (
 
-    <div className="flex bg-slate-950 min-h-screen">
+    <div className="flex min-h-screen bg-gradient-to-br from-pink-50 via-white to-purple-50">
 
       <Sidebar />
 

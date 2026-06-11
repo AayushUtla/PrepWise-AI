@@ -119,7 +119,7 @@ function Analytics() {
 
     <div>
 
-      <h1 className="text-4xl font-bold text-white mb-8">
+      <h1 className="text-4xl font-bold text-gray-800 mb-8">
         Analytics Dashboard 📊
       </h1>
 
@@ -127,49 +127,49 @@ function Analytics() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl hover:shadow-xl transition-all">
 
-          <h2 className="text-slate-400 text-lg mb-2">
+          <h2 className="text-pink-500 text-lg font-medium mb-2">
             Total Interviews
           </h2>
 
-          <p className="text-4xl font-bold text-white">
+          <p className="text-4xl font-bold text-gray-800">
             {totalInterviews}
           </p>
 
         </div>
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl hover:shadow-xl transition-all">
 
-          <h2 className="text-slate-400 text-lg mb-2">
+          <h2 className="text-pink-500 text-lg font-medium mb-2">
             Avg Interview Score
           </h2>
 
-          <p className="text-4xl font-bold text-white">
+          <p className="text-4xl font-bold text-gray-800">
             {averageInterviewScore}
           </p>
 
         </div>
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl hover:shadow-xl transition-all">
 
-          <h2 className="text-slate-400 text-lg mb-2">
+          <h2 className="text-pink-500 text-lg font-medium mb-2">
             Total Quizzes
           </h2>
 
-          <p className="text-4xl font-bold text-white">
+          <p className="text-4xl font-bold text-gray-800">
             {totalQuizzes}
           </p>
 
         </div>
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl hover:shadow-xl transition-all">
 
-          <h2 className="text-slate-400 text-lg mb-2">
+          <h2 className="text-pink-500 text-lg font-medium mb-2">
             Avg Quiz Score
           </h2>
 
-          <p className="text-4xl font-bold text-white">
+          <p className="text-4xl font-bold text-gray-800">
             {averageQuizScore}
           </p>
 
@@ -181,25 +181,25 @@ function Analytics() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl hover:shadow-xl transition-all">
 
-          <h2 className="text-slate-400 text-lg mb-2">
+          <h2 className="text-pink-500 text-lg font-medium mb-2">
             Highest Interview Score
           </h2>
 
-          <p className="text-4xl font-bold text-white">
+          <p className="text-4xl font-bold text-gray-800">
             {highestInterviewScore}
           </p>
 
         </div>
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl hover:shadow-xl transition-all">
 
-          <h2 className="text-slate-400 text-lg mb-2">
+          <h2 className="text-pink-500 text-lg font-medium mb-2">
             Highest Quiz Score
           </h2>
 
-          <p className="text-4xl font-bold text-white">
+          <p className="text-4xl font-bold text-gray-800">
             {highestQuizScore}
           </p>
 
@@ -209,9 +209,9 @@ function Analytics() {
 
       {/* PERFORMANCE CHART */}
 
-      <div className="bg-slate-900 p-6 rounded-2xl mt-10">
+      <div className="bg-white border border-pink-100 shadow-xl p-6 rounded-3xl mt-10">
 
-        <h2 className="text-2xl text-white font-semibold mb-6">
+        <h2 className="text-2xl text-pink-600 font-bold mb-6">
           Overall Performance 📈
         </h2>
 
@@ -230,7 +230,11 @@ function Analytics() {
 
               <Tooltip />
 
-              <Bar dataKey="score" />
+              <Bar
+  dataKey="score"
+  fill="#ec4899"
+  radius={[10, 10, 0, 0]}
+/>
 
             </BarChart>
 
@@ -242,9 +246,9 @@ function Analytics() {
 
       {/* RECENT ACTIVITY */}
 
-      <div className="bg-slate-900 p-6 rounded-2xl mt-10">
+      <div className="bg-white border border-pink-100 shadow-xl p-6 rounded-3xl mt-10">
 
-        <h2 className="text-2xl text-white font-semibold mb-6">
+        <h2 className="text-2xl text-pink-600 font-bold mb-6">
           Recent Quiz Activity 🕒
         </h2>
 
@@ -252,7 +256,7 @@ function Analytics() {
 
           {quizHistory.length === 0 ? (
 
-            <p className="text-slate-400">
+            <p className="text-gray-500">
               No quiz attempts yet
             </p>
 
@@ -265,19 +269,19 @@ function Analytics() {
 
                 <div
                   key={index}
-                  className="bg-slate-800 p-4 rounded-xl"
+                  className="bg-pink-50 border border-pink-100 p-4 rounded-2xl"
                 >
 
-                  <p className="text-white">
+                  <p className="text-gray-800 font-semibold">
                     Topic: {quiz.topic}
                   </p>
 
-                  <p className="text-slate-300">
+                  <p className="text-gray-600">
                     Score: {quiz.score}/
                     {quiz.total}
                   </p>
 
-                  <p className="text-slate-400 text-sm">
+                  <p className="text-pink-500 text-sm">
                     {quiz.date}
                   </p>
 

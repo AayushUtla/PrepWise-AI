@@ -81,15 +81,15 @@ function Home() {
 
       {/* Welcome Section */}
 
-      <div className="bg-slate-900 p-8 rounded-2xl mb-8">
+      <div className="bg-white border border-pink-100 shadow-xl p-8 rounded-3xl mb-8">
 
-        <h1 className="text-4xl font-bold text-white mb-3">
+        <h1 className="text-4xl font-bold text-gray-800 mb-3">
 
           Welcome {user?.email || "User"} 👋
 
         </h1>
 
-        <p className="text-slate-400">
+        <p className="text-gray-500">
 
           Practice interviews, generate quizzes,
           analyze resumes and track your progress.
@@ -98,53 +98,53 @@ function Home() {
 
       </div>
 
-      {/* Real Stats */}
+      {/* Stats */}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-pink-100 p-6 rounded-3xl shadow-md">
 
-          <h3 className="text-slate-400">
+          <h3 className="text-gray-600">
             Total Interviews
           </h3>
 
-          <p className="text-5xl text-white font-bold mt-3">
+          <p className="text-5xl text-pink-600 font-bold mt-3">
             {stats.interviews}
           </p>
 
         </div>
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-rose-100 p-6 rounded-3xl shadow-md">
 
-          <h3 className="text-slate-400">
+          <h3 className="text-gray-600">
             Total Quizzes
           </h3>
 
-          <p className="text-5xl text-white font-bold mt-3">
+          <p className="text-5xl text-rose-600 font-bold mt-3">
             {stats.quizzes}
           </p>
 
         </div>
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-purple-100 p-6 rounded-3xl shadow-md">
 
-          <h3 className="text-slate-400">
+          <h3 className="text-gray-600">
             Resumes Analyzed
           </h3>
 
-          <p className="text-5xl text-white font-bold mt-3">
+          <p className="text-5xl text-purple-600 font-bold mt-3">
             {stats.resumes}
           </p>
 
         </div>
 
-        <div className="bg-slate-900 p-6 rounded-2xl">
+        <div className="bg-fuchsia-100 p-6 rounded-3xl shadow-md">
 
-          <h3 className="text-slate-400">
+          <h3 className="text-gray-600">
             Highest Score
           </h3>
 
-          <p className="text-5xl text-white font-bold mt-3">
+          <p className="text-5xl text-fuchsia-600 font-bold mt-3">
             {stats.highestScore}
           </p>
 
@@ -154,7 +154,7 @@ function Home() {
 
       {/* Quick Actions */}
 
-      <h2 className="text-2xl text-white font-bold mb-5">
+      <h2 className="text-2xl text-gray-800 font-bold mb-5">
 
         Quick Actions 🚀
 
@@ -164,28 +164,28 @@ function Home() {
 
         <Link
           to="/mockinterview"
-          className="bg-indigo-500 p-6 rounded-2xl text-white hover:scale-105 transition"
+          className="bg-pink-500 p-6 rounded-3xl text-white hover:scale-105 transition-all duration-300 shadow-lg"
         >
           🎤 Start Interview
         </Link>
 
         <Link
           to="/quiz"
-          className="bg-green-500 p-6 rounded-2xl text-white hover:scale-105 transition"
+          className="bg-rose-500 p-6 rounded-3xl text-white hover:scale-105 transition-all duration-300 shadow-lg"
         >
           🧠 Generate Quiz
         </Link>
 
         <Link
           to="/resume"
-          className="bg-orange-500 p-6 rounded-2xl text-white hover:scale-105 transition"
+          className="bg-purple-500 p-6 rounded-3xl text-white hover:scale-105 transition-all duration-300 shadow-lg"
         >
           📄 Analyze Resume
         </Link>
 
         <Link
           to="/aichat"
-          className="bg-pink-500 p-6 rounded-2xl text-white hover:scale-105 transition"
+          className="bg-fuchsia-500 p-6 rounded-3xl text-white hover:scale-105 transition-all duration-300 shadow-lg"
         >
           🤖 Ask AI Mentor
         </Link>
@@ -194,31 +194,31 @@ function Home() {
 
       {/* Recent Activity */}
 
-      <div className="bg-slate-900 p-6 rounded-2xl">
+      <div className="bg-white border border-pink-100 shadow-xl p-6 rounded-3xl">
 
-        <h2 className="text-2xl text-white mb-5">
+        <h2 className="text-2xl text-gray-800 font-bold mb-5">
 
-          Recent Activity
+          Recent Activity 📈
 
         </h2>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
 
-          <p className="text-slate-300">
+          <div className="bg-pink-50 p-4 rounded-xl">
             🎤 Interviews Completed: {stats.interviews}
-          </p>
+          </div>
 
-          <p className="text-slate-300">
+          <div className="bg-rose-50 p-4 rounded-xl">
             🧠 Quizzes Attempted: {stats.quizzes}
-          </p>
+          </div>
 
-          <p className="text-slate-300">
+          <div className="bg-purple-50 p-4 rounded-xl">
             📄 Resumes Analyzed: {stats.resumes}
-          </p>
+          </div>
 
-          <p className="text-slate-300">
+          <div className="bg-fuchsia-50 p-4 rounded-xl">
             🏆 Highest Score: {stats.highestScore}
-          </p>
+          </div>
 
         </div>
 

@@ -6,16 +6,11 @@ from "../../services/quizApi"
 function Quiz() {
 
   const [topic, setTopic] = useState("")
-
   const [started, setStarted] = useState(false)
-
   const [questions, setQuestions] = useState([])
-
   const [loading, setLoading] = useState(false)
-
   const [selectedAnswers, setSelectedAnswers] =
     useState({})
-
   const [score, setScore] = useState(null)
 
   const startQuiz = async () => {
@@ -23,7 +18,6 @@ function Quiz() {
     if(topic.trim() === "") {
 
       alert("Please enter topic")
-
       return
 
     }
@@ -108,15 +102,15 @@ function Quiz() {
 
     <div>
 
-      <h1 className="text-4xl font-bold text-white mb-8">
+      <h1 className="text-4xl font-bold text-gray-800 mb-8">
         AI Quiz Generator 🧠
       </h1>
 
       {!started ? (
 
-        <div className="bg-slate-900 p-8 rounded-2xl max-w-2xl">
+        <div className="bg-white border border-pink-100 shadow-xl p-8 rounded-3xl max-w-2xl">
 
-          <label className="block text-slate-300 mb-3">
+          <label className="block text-gray-700 font-medium mb-3">
             Enter Quiz Topic
           </label>
 
@@ -127,12 +121,12 @@ function Quiz() {
             onChange={(e) =>
               setTopic(e.target.value)
             }
-            className="w-full bg-slate-800 text-white p-4 rounded-xl outline-none mb-6"
+            className="w-full bg-pink-50 border border-pink-200 text-gray-800 p-4 rounded-xl outline-none focus:border-pink-400 mb-6"
           />
 
           <button
             onClick={startQuiz}
-            className="bg-indigo-500 hover:bg-indigo-600 transition-all duration-300 text-white px-8 py-4 rounded-xl"
+            className="bg-pink-500 hover:bg-pink-600 transition-all duration-300 text-white px-8 py-4 rounded-xl shadow-lg"
           >
             Generate Quiz
           </button>
@@ -141,9 +135,9 @@ function Quiz() {
 
       ) : (
 
-        <div className="bg-slate-900 p-8 rounded-2xl">
+        <div className="bg-white border border-pink-100 shadow-xl p-8 rounded-3xl">
 
-          <h2 className="text-2xl text-white font-semibold mb-6">
+          <h2 className="text-2xl text-pink-600 font-bold mb-6">
             Topic: {topic}
           </h2>
 
@@ -151,7 +145,7 @@ function Quiz() {
 
             {loading ? (
 
-              <p className="text-slate-300">
+              <p className="text-gray-600">
                 Generating Quiz...
               </p>
 
@@ -159,9 +153,12 @@ function Quiz() {
 
               questions.map((item, index) => (
 
-                <div key={index}>
+                <div
+                  key={index}
+                  className="bg-pink-50 border border-pink-100 p-5 rounded-2xl"
+                >
 
-                  <h3 className="text-white text-lg mb-4">
+                  <h3 className="text-gray-800 text-lg font-semibold mb-4">
 
                     {index + 1}. {item.question}
 
@@ -178,7 +175,7 @@ function Quiz() {
 
                         <label
                           key={optionIndex}
-                          className="flex items-center gap-3 text-slate-300"
+                          className="flex items-center gap-3 text-gray-700 cursor-pointer"
                         >
 
                           <input
@@ -190,6 +187,7 @@ function Quiz() {
                                 option
                               )
                             }
+                            className="w-4 h-4 accent-pink-500"
                           />
 
                           {option}
@@ -212,19 +210,22 @@ function Quiz() {
 
           <button
             onClick={handleSubmitQuiz}
-            className="mt-8 bg-green-500 hover:bg-green-600 transition-all duration-300 text-white px-8 py-3 rounded-xl"
+            className="mt-8 bg-purple-500 hover:bg-purple-600 transition-all duration-300 text-white px-8 py-3 rounded-xl shadow-lg"
           >
             Submit Quiz
           </button>
 
           {score !== null && (
 
-            <div className="mt-8 bg-slate-800 p-5 rounded-xl">
+            <div className="mt-8 bg-gradient-to-r from-pink-100 to-purple-100 border border-pink-200 p-6 rounded-2xl">
 
-              <h3 className="text-2xl text-white font-bold">
-                Your Score: {score}/
-                {questions.length}
+              <h3 className="text-3xl font-bold text-pink-600">
+                🏆 Your Score: {score}/{questions.length}
               </h3>
+
+              <p className="text-gray-700 mt-2">
+                Great job! Keep practicing to improve further.
+              </p>
 
             </div>
 
@@ -237,6 +238,7 @@ function Quiz() {
     </div>
 
   )
+
 }
 
 export default Quiz

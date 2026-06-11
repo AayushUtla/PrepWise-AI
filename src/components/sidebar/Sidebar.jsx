@@ -17,11 +17,11 @@ from "../../utils/auth"
 function Sidebar() {
 
   const linkClasses = ({ isActive }) =>
-    `flex items-center gap-3 p-3 rounded-lg transition-all duration-300
+    `flex items-center gap-4 p-4 rounded-2xl font-medium transition-all duration-300
     ${
       isActive
-        ? "bg-indigo-500 text-white"
-        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+        ? "bg-pink-500 text-white shadow-lg"
+        : "text-gray-700 hover:bg-pink-50 hover:text-pink-600"
     }`
 
   const handleLogout = () => {
@@ -34,9 +34,9 @@ function Sidebar() {
 
   return (
 
-    <div className="w-64 min-h-screen bg-slate-900 border-r border-slate-800 p-5">
+    <div className="w-72 min-h-screen bg-white border-r border-pink-100 shadow-xl p-6">
 
-      <h1 className="text-3xl font-bold text-indigo-500 mb-10">
+      <h1 className="text-3xl font-extrabold text-pink-600 mb-10">
         PrepWise AI
       </h1>
 
@@ -102,7 +102,7 @@ function Sidebar() {
 
       <button
         onClick={handleLogout}
-        className="mt-10 w-full bg-red-500 hover:bg-red-600 transition-all duration-300 text-white py-3 rounded-xl"
+        className="mt-10 w-full bg-pink-500 hover:bg-pink-600 transition-all duration-300 text-white py-3 rounded-2xl shadow-lg"
       >
         Logout
       </button>

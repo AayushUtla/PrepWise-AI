@@ -2,69 +2,214 @@ import { useEffect, useState } from "react"
 
 function History() {
 
-  const [history, setHistory] = useState([])
+  const [interviews, setInterviews] =
+    useState([])
+
+  const [quizzes, setQuizzes] =
+    useState([])
+
+  const [resumes, setResumes] =
+    useState([])
 
   useEffect(() => {
 
-    const savedHistory =
+    const interviewHistory =
       JSON.parse(
-        localStorage.getItem("interviewHistory")
+        localStorage.getItem(
+          "interviewHistory"
+        )
       ) || []
 
-    setHistory(savedHistory)
+    const quizHistory =
+      JSON.parse(
+        localStorage.getItem(
+          "quizHistory"
+        )
+      ) || []
+
+    const resumeHistory =
+      JSON.parse(
+        localStorage.getItem(
+          "resumeHistory"
+        )
+      ) || []
+
+    setInterviews(interviewHistory)
+
+    setQuizzes(quizHistory)
+
+    setResumes(resumeHistory)
 
   }, [])
 
   return (
+
     <div>
 
-      <h1 className="text-4xl font-bold text-white mb-8">
-        Interview History 📚
+      <h1 className="text-4xl font-bold text-gray-800 mb-8">
+        Activity History 📚
       </h1>
 
-      <div className="space-y-5">
+      {/* Interview History */}
 
-        {history.length === 0 ? (
+      <div className="mb-10">
 
-          <div className="bg-slate-900 p-6 rounded-2xl text-slate-300">
+        <h2 className="text-2xl font-bold text-pink-600 mb-4">
+          🎤 Interview History
+        </h2>
+
+        {interviews.length === 0 ? (
+
+          <div className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl text-gray-500">
+
             No interview history found.
+
           </div>
 
         ) : (
 
-          history.map((item, index) => (
+          <div className="space-y-4">
 
-            <div
-              key={index}
-              className="bg-slate-900 p-6 rounded-2xl"
-            >
+            {interviews
+              .slice()
+              .reverse()
+              .map((item, index) => (
 
-              <h2 className="text-2xl text-white font-semibold mb-3">
-                {item.role}
-              </h2>
+                <div
+                  key={index}
+                  className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl"
+                >
 
-              <p className="text-slate-300 mb-2">
-                Difficulty: {item.difficulty}
-              </p>
+                  <h3 className="text-xl font-bold text-gray-800 mb-2">
+                    {item.role}
+                  </h3>
 
-              <p className="text-slate-300 mb-2">
-                Score: {item.score}/50
-              </p>
+                  <p className="text-gray-600">
+                    Difficulty: {item.difficulty}
+                  </p>
 
-              <p className="text-slate-400 text-sm">
-                {item.date}
-              </p>
+                  <p className="text-pink-600 font-semibold">
+                    Score: {item.score}/50
+                  </p>
 
-            </div>
+                  <p className="text-sm text-gray-500 mt-2">
+                    {item.date}
+                  </p>
 
-          ))
+                </div>
+
+              ))}
+
+          </div>
+
+        )}
+
+      </div>
+
+      {/* Quiz History */}
+
+      <div className="mb-10">
+
+        <h2 className="text-2xl font-bold text-purple-600 mb-4">
+          🧠 Quiz History
+        </h2>
+
+        {quizzes.length === 0 ? (
+
+          <div className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl text-gray-500">
+
+            No quiz history found.
+
+          </div>
+
+        ) : (
+
+          <div className="space-y-4">
+
+            {quizzes
+              .slice()
+              .reverse()
+              .map((quiz, index) => (
+
+                <div
+                  key={index}
+                  className="bg-white border border-purple-100 shadow-lg p-6 rounded-3xl"
+                >
+
+                  <h3 className="text-xl font-bold text-gray-800">
+                    {quiz.topic}
+                  </h3>
+
+                  <p className="text-purple-600 font-semibold mt-2">
+                    Score: {quiz.score}/{quiz.total}
+                  </p>
+
+                  <p className="text-sm text-gray-500 mt-2">
+                    {quiz.date}
+                  </p>
+
+                </div>
+
+              ))}
+
+          </div>
+
+        )}
+
+      </div>
+
+      {/* Resume History */}
+
+      <div>
+
+        <h2 className="text-2xl font-bold text-pink-600 mb-4">
+          📄 Resume Analysis History
+        </h2>
+
+        {resumes.length === 0 ? (
+
+          <div className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl text-gray-500">
+
+            No resume analysis found.
+
+          </div>
+
+        ) : (
+
+          <div className="space-y-4">
+
+            {resumes
+              .slice()
+              .reverse()
+              .map((resume, index) => (
+
+                <div
+                  key={index}
+                  className="bg-white border border-pink-100 shadow-lg p-6 rounded-3xl"
+                >
+
+                  <p className="text-gray-700">
+                    Resume analyzed successfully.
+                  </p>
+
+                  <p className="text-sm text-gray-500 mt-2">
+                    {resume.date}
+                  </p>
+
+                </div>
+
+              ))}
+
+          </div>
 
         )}
 
       </div>
 
     </div>
+
   )
+
 }
 
 export default History

@@ -5,80 +5,101 @@ from "../../services/roadmapApi"
 function Roadmap() {
 
   const [career, setCareer] = useState("")
-  const [roadmap, setRoadmap] =
-  useState("")
-  const [loading, setLoading] =
-  useState(false)
+  const [roadmap, setRoadmap] = useState("")
+  const [loading, setLoading] = useState(false)
 
   const handleGenerateRoadmap =
-  async () => {
+    async () => {
 
-    if(career.trim() === "") {
+      if(career.trim() === "") {
 
-      alert("Please enter career goal")
+        alert("Please enter career goal")
 
-      return
+        return
+      }
+
+      setLoading(true)
+
+      const result =
+        await generateRoadmap(career)
+
+      setRoadmap(result)
+
+      setLoading(false)
     }
 
-    setLoading(true)
-
-    const result =
-      await generateRoadmap(career)
-
-    setRoadmap(result)
-
-    setLoading(false)
-}
   return (
+
     <div>
 
-      <h1 className="text-4xl font-bold text-white mb-8">
-        AI Roadmap Generator 🚀
-      </h1>
+      {/* Header */}
 
-      <div className="bg-slate-900 p-8 rounded-2xl max-w-3xl">
+      <div className="mb-10">
 
-        <label className="block text-slate-300 mb-3">
+        <h1 className="text-5xl font-extrabold bg-gradient-to-r from-pink-600 to-rose-500 bg-clip-text text-transparent">
+          AI Career Roadmap 🚀
+        </h1>
+
+        <p className="text-gray-500 mt-3 text-lg">
+          Generate a personalized learning roadmap for your dream career.
+        </p>
+
+      </div>
+
+      {/* Input Card */}
+
+      <div className="bg-white rounded-3xl p-8 shadow-lg border border-pink-100 max-w-4xl">
+
+        <label className="block text-gray-700 font-semibold mb-3">
           Enter Career Goal
         </label>
 
         <input
           type="text"
-          placeholder="Example: Frontend Developer"
+          placeholder="Frontend Developer, React Developer, Data Analyst..."
           value={career}
           onChange={(e) =>
             setCareer(e.target.value)
           }
-          className="w-full bg-slate-800 text-white p-4 rounded-xl outline-none"
+          className="w-full p-4 rounded-2xl border border-pink-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition"
         />
 
-<button
-  onClick={handleGenerateRoadmap}
-  className="mt-6 bg-indigo-500 hover:bg-indigo-600 transition-all duration-300 text-white px-8 py-3 rounded-xl"
->
+        <button
+          onClick={handleGenerateRoadmap}
+          className="mt-6 bg-gradient-to-r from-pink-500 to-rose-500 hover:scale-105 transition-all duration-300 text-white px-8 py-4 rounded-2xl font-semibold shadow-lg"
+        >
 
-  {loading
-    ? "Generating..."
-    : "Generate Roadmap"}
+          {
+            loading
+              ? "Generating..."
+              : "Generate Roadmap"
+          }
 
-</button>
-{roadmap && (
-
-  <div className="mt-8 bg-slate-800 p-6 rounded-xl">
-
-    <h2 className="text-2xl text-white font-semibold mb-4">
-      AI Career Roadmap 🚀
-    </h2>
-
-    <p className="text-slate-300 whitespace-pre-wrap">
-      {roadmap}
-    </p>
-
-  </div>
-
-)}
+        </button>
 
       </div>
+
+      {/* Roadmap Result */}
+
+      {roadmap && (
+
+        <div className="mt-10 bg-white rounded-3xl p-8 shadow-lg border border-pink-100">
+
+          <h2 className="text-3xl font-bold text-pink-600 mb-6">
+            Your AI Career Roadmap 🎯
+          </h2>
+
+          <div className="bg-pink-50 p-6 rounded-2xl">
+
+            <p className="text-gray-700 whitespace-pre-wrap leading-8">
+              {roadmap}
+            </p>
+
+          </div>
+
+        </div>
+
+      )}
 
     </div>
   )

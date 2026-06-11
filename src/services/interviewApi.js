@@ -4,22 +4,32 @@ const API_KEY = import.meta.env.VITE_GROQ_API_KEY
 
 export const generateInterviewQuestion = async (
   role,
-  difficulty
+  difficulty,
+  previousQuestions = []
 ) => {
 
   try {
 
     const prompt = `
-      Ask one ${difficulty} level interview question
-      for a ${role}.
-      Only give the question.
-    `
+You are an expert technical interviewer.
+
+Generate ONE unique ${difficulty} level interview question
+for a ${role}.
+
+Do NOT repeat any of these previously asked questions:
+
+${previousQuestions.join("\n")}
+
+Rules:
+- Ask a different question every time.
+- Do not repeat concepts already covered.
+- Return ONLY the question.
+`
 
     const response = await axios.post(
       "https://api.groq.com/openai/v1/chat/completions",
       {
         model: "llama-3.3-70b-versatile",
-
         messages: [
           {
             role: "user",
@@ -27,7 +37,6 @@ export const generateInterviewQuestion = async (
           }
         ]
       },
-
       {
         headers: {
           Authorization: `Bearer ${API_KEY}`,
@@ -44,8 +53,8 @@ export const generateInterviewQuestion = async (
 
     return "Unable to generate question."
   }
-
 }
+
 export const evaluateAnswer = async (
   question,
   answer
@@ -54,28 +63,27 @@ export const evaluateAnswer = async (
   try {
 
     const prompt = `
-      Interview Question:
-      ${question}
+Interview Question:
+${question}
 
-      Candidate Answer:
-      ${answer}
+Candidate Answer:
+${answer}
 
-      Evaluate this answer like a real interviewer.
+Evaluate this answer like a real interviewer.
 
-      Give:
-      1. Strengths
-      2. Weaknesses
-      3. Improvement Tips
-      4. Score out of 10
+Give:
+1. Strengths
+2. Weaknesses
+3. Improvement Tips
+4. Score out of 10
 
-      Keep response short and professional.
-    `
+Keep response short and professional.
+`
 
     const response = await axios.post(
       "https://api.groq.com/openai/v1/chat/completions",
       {
         model: "llama-3.3-70b-versatile",
-
         messages: [
           {
             role: "user",
@@ -83,7 +91,6 @@ export const evaluateAnswer = async (
           }
         ]
       },
-
       {
         headers: {
           Authorization: `Bearer ${API_KEY}`,
@@ -100,5 +107,4 @@ export const evaluateAnswer = async (
 
     return "Unable to evaluate answer."
   }
-
 }
